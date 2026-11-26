@@ -3,9 +3,9 @@
   "gd": {
     "android": "2.2091"
   },
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "id": "nenegames8809363.modos-velocidade",
   "name": "Modos e Velocidade",
   "developer": "nenegames8809363",
-  "description": "Botoes na tela de pausa pra trocar de gamemode no meio da fase e mudar a velocidade do jogo."
+  "description": "Botão no canto da pausa com painel de modos de jogo e controle de velocidade."
 }
