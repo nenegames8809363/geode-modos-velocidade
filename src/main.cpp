@@ -1,6 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/PauseLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
+#include <Geode/ui/BasedButtonSprite.hpp>
 
 #include <array>
 #include <string>
@@ -140,15 +141,17 @@ class $modify(ModosPause, PauseLayer) {
             menu->updateLayout();
         } else {
             // Fallback para versões/layouts que não expõem esse menu.
-            auto menu = CCMenu::create();
-            if (!menu) return;
+            // Não reutilizar o nome "menu": a variável do if-init também
+            // permanece no escopo do bloco else em C++.
+            auto fallbackMenu = CCMenu::create();
+            if (!fallbackMenu) return;
 
-            menu->setID("modos-velocidade-fallback-menu"_spr);
-            menu->addChild(button);
+            fallbackMenu->setID("modos-velocidade-fallback-menu"_spr);
+            fallbackMenu->addChild(button);
 
             auto winSize = CCDirector::get()->getWinSize();
-            menu->setPosition({winSize.width - 36.f, winSize.height - 36.f});
-            this->addChild(menu, 50);
+            fallbackMenu->setPosition({winSize.width - 36.f, winSize.height - 36.f});
+            this->addChild(fallbackMenu, 50);
         }
     }
 
